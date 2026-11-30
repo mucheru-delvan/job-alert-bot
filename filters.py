@@ -3,7 +3,7 @@ import re
 KEYWORDS = [
     "backend", "back-end", "python", "django", "software",
     "developer", "engineer", "it support", "devops", "data",
-    "cloud", "api", "ict", "technical support",
+    "cloud", "api", "ict", "technical support","network", "systems", "sysadmin",
 ]
 
 PROGRAMS = [
