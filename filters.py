@@ -16,7 +16,8 @@ EXCLUDE = [
     "collector", "collectors", "supplier", "protection",
     "sales", "civil", "mechanical",
     "faculty", "lecturer", "professor",
-    "senior", "staff", "principal", "head", "director", "chief","manager"
+    "senior", "staff", "principal", "head", "director", "chief",
+    "manager", "lead", "architect",
 ]
 
 LOCATIONS = ["kenya", "nairobi", "emea", "global", "worldwide", "anywhere"]
