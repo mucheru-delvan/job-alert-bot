@@ -53,3 +53,15 @@ def matches(job, keywords=KEYWORDS, exclude=EXCLUDE, locations=LOCATIONS, progra
 
 def filter_jobs(jobs, keywords=KEYWORDS, exclude=EXCLUDE, locations=LOCATIONS, programs=PROGRAMS):
     return [job for job in jobs if matches(job, keywords, exclude, locations, programs)]
+
+def limit_per_company(jobs, limit=3):
+    counts = {}
+    kept = []
+    for job in jobs:
+        if not job.company:
+            kept.append(job)
+            continue
+        counts[job.company] = counts.get(job.company, 0) + 1
+        if counts[job.company] <= limit:
+            kept.append(job)
+    return kept
