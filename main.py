@@ -18,7 +18,9 @@ failed = []
 
 for name, fetch in SOURCES.items():
     try:
-        jobs.extend(fetch())
+        batch = fetch()
+        print(f"{name}: {len(batch)} jobs")
+        jobs.extend(batch)
     except Exception as error:
         failed.append(name)
         print(f"{name} failed: {error}")
