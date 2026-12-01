@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from filters import filter_jobs, matches
+from filters import filter_jobs, limit_per_company, matches
 from models import Job
 
 
@@ -81,3 +81,17 @@ def test_south_africa_is_not_africa():
 def test_remote_africa_is_allowed():
     job = Job("t", "1", "Software Engineer", "u", datetime(2026, 11, 10), location="Remote, Africa")
     assert matches(job)
+
+def job_at(company, n):
+    return Job("t", str(n), "Engineer", "u", datetime(2026, 11, 10), company=company)
+
+
+def test_limit_per_company_caps_each_company():
+    jobs = [job_at("A", i) for i in range(5)] + [job_at("B", 9)]
+    result = limit_per_company(jobs, limit=3)
+    assert [j.company for j in result] == ["A", "A", "A", "B"]
+
+
+def test_limit_per_company_keeps_jobs_without_company():
+    jobs = [job_at("", i) for i in range(5)]
+    assert len(limit_per_company(jobs, limit=3)) == 5

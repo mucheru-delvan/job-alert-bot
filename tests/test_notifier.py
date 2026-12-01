@@ -31,3 +31,14 @@ def test_body_keeps_job_order():
     jobs = [make_job("First", "1"), make_job("Second", "2")]
     _, body = build_digest(jobs)
     assert body.index("First") < body.index("Second")
+
+def test_body_includes_company_and_location_when_present():
+    job = Job("t", "1", "Engineer", "https://example.com/1", datetime(2026, 11, 10), company="Canonical", location="Anywhere")
+    _, body = build_digest([job])
+    assert "Engineer at Canonical" in body
+    assert "Location: Anywhere" in body
+
+
+def test_body_omits_location_line_when_empty():
+    _, body = build_digest([make_job("Engineer")])
+    assert "Location:" not in body

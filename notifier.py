@@ -7,10 +7,14 @@ def build_digest(jobs):
     subject = f"{len(jobs)} new job(s) for you"
     lines = []
     for job in jobs:
-        lines.append(f"{job.title}\n{job.url}\nPosted: {job.posted:%d %b %Y}\n")
+        heading = f"{job.title} at {job.company}" if job.company else job.title
+        entry = [heading, job.url]
+        if job.location:
+            entry.append(f"Location: {job.location}")
+        entry.append(f"Posted: {job.posted:%d %b %Y}\n")
+        lines.append("\n".join(entry))
     body = "\n".join(lines)
     return subject, body
-
 
 def send_email(subject, body):
     sender = os.environ["EMAIL_ADDRESS"]
