@@ -43,4 +43,6 @@ if fresh:
         save_seen(seen)
 
 if failed:
-    sys.exit(1)
+    print(f"::warning::Sources failed: {', '.join(failed)}")
+    if len(failed) == len(SOURCES):
+        sys.exit(1)
