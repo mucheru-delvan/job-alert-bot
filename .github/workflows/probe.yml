@@ -1,0 +1,25 @@
+name: Probe Opened Career
+
+on:
+  push:
+    branches: [fix/source-warning]
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check status codes
+        run: |
+          UA="job-alert-bot (personal project; github.com/mucheru-delvan/job-alert-bot)"
+          for url in \
+            https://openedcareer.com/jobs/in/kenya \
+            https://openedcareer.com/jobs/in/kenya/internships \
+            https://openedcareer.com/jobs/in/kenya/ict \
+            https://openedcareer.com/remote-jobs/kenya; do
+            printf '%s  ' "$url"
+            curl -s -o /dev/null -w "%{http_code}\n" -A "$UA" "$url"
+            sleep 1
+          done
+      - name: Count job records on the Kenya page
+        run: |
+          curl -s -A "job-alert-bot (personal project; github.com/mucheru-delvan/job-alert-bot)" https://openedcareer.com/jobs/in/kenya | grep -o '\\"job\\":' | wc -l
