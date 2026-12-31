@@ -15,18 +15,22 @@ def build_digest(jobs):
         lines.append("\n".join(entry))
     body = "\n".join(lines)
     return subject, body
+    
+def parse_recipients(value, fallback):
+    recipients = [a.strip() for a in (value or "").split(",") if a.strip()]
+    return recipients or [fallback]
 
 def send_email(subject, body):
     sender = os.environ["EMAIL_ADDRESS"]
     password = os.environ["EMAIL_APP_PASSWORD"]
-    recipient = os.environ.get("EMAIL_TO", sender)
+    recipients = parse_recipients(os.environ.get("EMAIL_TO"), sender)
 
     message = EmailMessage()
     message["Subject"] = subject
     message["From"] = sender
-    message["To"] = recipient
+    message["To"] = sender
     message.set_content(body)
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
         server.login(sender, password)
-        server.send_message(message)
+        server.send_message(message, to_addrs=recipients)

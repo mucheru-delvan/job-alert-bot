@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from models import Job
-from notifier import build_digest
+from notifier import build_digest, parse_recipients
 
 
 def make_job(title, job_id="1"):
@@ -42,3 +42,11 @@ def test_body_includes_company_and_location_when_present():
 def test_body_omits_location_line_when_empty():
     _, body = build_digest([make_job("Engineer")])
     assert "Location:" not in body
+
+def test_parse_recipients_splits_and_strips():
+    assert parse_recipients("a@x.com, b@x.com , ,", "me@x.com") == ["a@x.com", "b@x.com"]
+
+
+def test_parse_recipients_falls_back_when_empty():
+    assert parse_recipients("", "me@x.com") == ["me@x.com"]
+    assert parse_recipients(None, "me@x.com") == ["me@x.com"]
