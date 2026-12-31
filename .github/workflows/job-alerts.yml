@@ -22,7 +22,7 @@ jobs:
       - run: uv sync
       - run: uv run pytest
       - name: Send job digest
-        run: uv run python main.py
+        run: uv run python main.py --sources=techhut,workke
         env:
           EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
           EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
