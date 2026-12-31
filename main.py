@@ -1,6 +1,6 @@
 import sys
 
-from fetchers import openedcareer, techhut
+from fetchers import openedcareer, techhut, workke
 from filters import filter_jobs, limit_per_company
 from notifier import build_digest, send_email
 from seen import job_key, load_seen, new_jobs, save_seen
@@ -8,6 +8,7 @@ from seen import job_key, load_seen, new_jobs, save_seen
 SOURCES = {
     "openedcareer": openedcareer.fetch_jobs,
     "techhut": techhut.fetch_jobs,
+    "workke": workke.fetch_jobs,
 }
 
 dry_run = "--dry-run" in sys.argv
